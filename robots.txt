@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ep0chzero.github.io/sitemap.xml

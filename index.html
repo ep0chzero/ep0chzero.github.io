@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Puneeth Raj | Cloud, Automation & ML Systems</title>
     <meta name="description" content="Puneeth Raj | AI & Data Science graduate building cloud infrastructure, automation tooling, and ML systems. Python, TypeScript, Docker, Linux.">
+    <link rel="canonical" href="https://ep0chzero.github.io/">
+    <meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ep0chzero.github.io/">
+    <meta property="og:title" content="Puneeth Raj | Cloud, Automation & ML Systems">
+    <meta property="og:description" content="Systems & Operations Engineer building cloud infrastructure, backend automation, and ML systems. Python, TypeScript, Docker, Linux.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:creator" content="@tfwasmyname">
+    <meta name="twitter:title" content="Puneeth Raj | Cloud, Automation & ML Systems">
+    <meta name="twitter:description" content="Systems & Operations Engineer building cloud infrastructure, backend automation, and ML systems. Python, TypeScript, Docker, Linux.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23141413'/><text x='16' y='74' font-family='Georgia,serif' font-size='66' font-weight='400' fill='%23D1450A'>P</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +25,10 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
 
     <header class="header">
-        <nav class="nav">
+        <nav class="nav" aria-label="Primary">
             <a href="#" class="nav-logo">Puneeth Raj</a>
             <div class="nav-links" id="nav-links">
                 <a href="#work">Work</a>
@@ -25,15 +37,15 @@
                 <a href="#contact">Contact</a>
                 <a href="https://ep0chzero.github.io/resumelatex/Puneeth_Raj_Resume.pdf" target="_blank" rel="noopener" class="nav-resume">Resume</a>
             </div>
-            <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode"></button>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode"></button>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
                 <span></span>
                 <span></span>
             </button>
         </nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="hero">
             <div class="hero-label">
                 <span class="mono">B.Tech in AI & Data Science</span>
@@ -90,7 +102,10 @@
                 </div>
                 <div class="project-body">
                     <p>Developer tool in Node.js and TypeScript that parses Figma design node trees via the Figma REST API and prompts Google Gemini AI to synthesize modular, typed React components with live preview. Handles nested hierarchies, style token extraction, and responsive layout inference.</p>
-                    <a href="https://github.com/ep0chzero/figma-metadata-viewer/tree/ai-code-gen" target="_blank" rel="noopener" class="project-link">View source <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    <div class="project-links">
+                        <a href="https://figma-metadata-viewer.pages.dev/" target="_blank" rel="noopener" class="project-link">Live demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="https://github.com/ep0chzero/figma-metadata-viewer/tree/ai-code-gen" target="_blank" rel="noopener" class="project-link">View source <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    </div>
                 </div>
             </article>
 
@@ -108,7 +123,11 @@
                 </div>
                 <div class="project-body">
                     <p>Multi-model ML pipeline delivering real-time clinical symptom classification and drug recommendations by fine-tuning BERT transformer models and sentiment classifiers in TensorFlow. Serves low-latency inferences via asynchronous FastAPI microservices to an interactive React web interface.</p>
-                    <a href="https://github.com/ep0chzero/Disease-Prediction-and-Drug-Recommendation-Prototype" target="_blank" rel="noopener" class="project-link">View source <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    <div class="project-links">
+                        <a href="https://ep0chzero.github.io/major/" target="_blank" rel="noopener" class="project-link">Live demo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="https://github.com/ep0chzero/major" target="_blank" rel="noopener" class="project-link">View source <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="https://github.com/ep0chzero/Disease-Prediction-and-Drug-Recommendation-Prototype" target="_blank" rel="noopener" class="project-link">ML prototype <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                    </div>
                 </div>
             </article>
 
@@ -119,13 +138,13 @@
                     <ul class="project-stack">
                         <li>Python</li>
                         <li>OpenCV</li>
+                        <li>TensorFlow</li>
                         <li>CNNs</li>
-                        <li>Next.js</li>
-                        <li>React</li>
+                        <li>Flask</li>
                     </ul>
                 </div>
                 <div class="project-body">
-                    <p>Computer vision pipeline performing real-time per-frame facial emotion and demographic inference. Deploys Convolutional Neural Networks (CNNs) using OpenCV DNN module, streaming live classifications to responsive Next.js and React client dashboards.</p>
+                    <p>Computer vision pipeline performing real-time per-frame facial emotion and demographic inference. Deploys Convolutional Neural Networks (CNNs) with OpenCV and TensorFlow/Keras, streaming live annotated video classifications via a Flask web feed.</p>
                     <a href="https://github.com/ep0chzero/realtime-emogenage" target="_blank" rel="noopener" class="project-link">View source <span class="arrow" aria-hidden="true">&rarr;</span></a>
                 </div>
             </article>

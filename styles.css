@@ -75,6 +75,25 @@ body.nav-open { overflow: hidden; }
 ul { list-style: none; }
 img { max-width: 100%; display: block; }
 
+.skip-link {
+    position: fixed;
+    top: -100%;
+    left: var(--space-md);
+    z-index: 300;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--ink);
+    color: var(--surface);
+    font-family: var(--ff-mono);
+    font-size: 0.8125rem;
+    text-decoration: none;
+}
+.skip-link:focus-visible {
+    top: var(--space-sm);
+    color: var(--surface);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 
 /* ==========================================================================
    BASE TYPOGRAPHY
@@ -372,6 +391,12 @@ main {
     line-height: 1.7;
     color: var(--ink-2);
     margin-bottom: var(--space-md);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
 }
 
 .project-link {

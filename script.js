@@ -4,19 +4,28 @@
     var links  = document.getElementById('nav-links');
     if (!toggle || !links) return;
 
+    function setOpen(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        links.classList.toggle('open', open);
+        document.body.classList.toggle('nav-open', open);
+    }
+
     toggle.addEventListener('click', function () {
         var open = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!open));
-        links.classList.toggle('open', !open);
-        document.body.classList.toggle('nav-open', !open);
+        setOpen(!open);
     });
 
     links.querySelectorAll('a').forEach(function (a) {
         a.addEventListener('click', function () {
-            toggle.setAttribute('aria-expanded', 'false');
-            links.classList.remove('open');
-            document.body.classList.remove('nav-open');
+            setOpen(false);
         });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+        }
     });
 })();
 
