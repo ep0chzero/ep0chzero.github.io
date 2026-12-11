@@ -1,0 +1,111 @@
+name: Site CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: HTML, JS & Metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate HTML
+        run: npx --yes html-validate@9 index.html 404.html
+
+      - name: Check JS syntax
+        run: node --check script.js
+
+      - name: Validate JSON-LD, sitemap.xml, and dash hygiene
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          ET.parse("sitemap.xml")
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+          assert m, "Missing JSON-LD block in index.html"
+          json.loads(m.group(1))
+
+          for name in ["index.html", "404.html", "styles.css", "script.js", "README.md", "sitemap.xml"]:
+              text = Path(name).read_text(encoding="utf-8")
+              assert "\u2014" not in text and "\u2013" not in text, f"Em/en-dash found in {name}"
+          print("JSON-LD, sitemap.xml, and dash hygiene checks passed.")
+          PY
+
+  links:
+    name: Link Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check links with lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}
+            --exclude '^https://(www\.)?linkedin\.com/'
+            --exclude '^https://x\.com/'
+            --accept 200..299,429
+            index.html 404.html README.md sitemap.xml
+
+  a11y:
+    name: Accessibility (WCAG 2.1 AA)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run pa11y-ci against local server
+        run: |
+          python3 -m http.server 8080 >/tmp/http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+
+          for _ in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/ >/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          cat > /tmp/pa11yci.json <<'EOF'
+          {
+            "defaults": {
+              "standard": "WCAG2AA",
+              "chromeLaunchConfig": {
+                "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+              }
+            },
+            "urls": [
+              "http://127.0.0.1:8080/index.html",
+              "http://127.0.0.1:8080/404.html"
+            ]
+          }
+          EOF
+
+          npx --yes pa11y-ci --config /tmp/pa11yci.json

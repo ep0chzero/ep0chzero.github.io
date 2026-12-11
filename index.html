@@ -9,6 +9,8 @@
     <meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Puneeth Raj">
+    <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://ep0chzero.github.io/">
     <meta property="og:title" content="Puneeth Raj | Cloud Infrastructure, Automation &amp; ML Systems">
     <meta property="og:description" content="Systems engineer in Hyderabad focused on Linux, DevOps automation, Docker, and applied AI/ML systems.">
@@ -34,6 +36,22 @@
         "url": "https://ep0chzero.github.io/",
         "email": "mailto:puneethx1@gmail.com",
         "jobTitle": "Systems Engineer",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Tech Mahindra"
+        },
+        "knowsAbout": [
+            "Linux",
+            "DevOps",
+            "Docker",
+            "GitHub Actions",
+            "Python",
+            "FastAPI",
+            "TensorFlow",
+            "Okta SSO",
+            "Active Directory",
+            "ServiceNow"
+        ],
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Hyderabad",
@@ -51,7 +69,7 @@
         ]
     }
     </script>
-    <script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+    <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -136,6 +154,14 @@
                 </div>
                 <div class="project-body">
                     <p>MediSense clinical ML pipeline built for my B.Tech major project. Pairs fine-tuned BERT and RoBERTa symptom classifiers with review-based drug ranking in TensorFlow, served over async FastAPI endpoints to a React frontend.</p>
+                    <details class="arch-details">
+                        <summary class="mono arch-summary">Architecture notes</summary>
+                        <ul class="arch-list">
+                            <li>Benchmarked six NLP models from Passive Aggressive (81.2%) and BiLSTM (87.9%) up to fine-tuned BERT (91.6%), ModernBERT (93.3%), and RoBERTa (95.1% accuracy, 0.940 F1).</li>
+                            <li>Combines transformer symptom classification with review-based sentiment drug ranking and dosage views behind async FastAPI endpoints.</li>
+                            <li>Separates the ML prototype from the web client hosted on GitHub Pages with Hugging Face Spaces inference integration.</li>
+                        </ul>
+                    </details>
                     <div class="project-links">
                         <a href="https://ep0chzero.github.io/medisense/" target="_blank" rel="noopener" class="project-link">Showcase <span class="arrow" aria-hidden="true">&rarr;</span></a>
                         <a href="https://ep0chzero.github.io/major/" target="_blank" rel="noopener" class="project-link">Live app <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -159,6 +185,14 @@
                 </div>
                 <div class="project-body">
                     <p>Per-frame facial emotion, gender, and age inference pipeline using OpenCV Haar Cascades and TensorFlow/Keras CNNs. Streams annotated MJPEG video over Flask (with a standalone desktop mode), Git LFS weight validation, and automated pytest checks in GitHub Actions.</p>
+                    <details class="arch-details">
+                        <summary class="mono arch-summary">Architecture notes</summary>
+                        <ul class="arch-list">
+                            <li>Extracts face ROIs via OpenCV Haar Cascades and runs three TensorFlow/Keras CNN passes (48x48 grayscale emotion, 200x200 RGB gender and age).</li>
+                            <li>Tracks pre-trained <code>.h5</code> weights in Git LFS with explicit pointer-file checks at startup to fail fast on incomplete clones.</li>
+                            <li>Serves a thread-safe Flask MJPEG stream (<code>/video_feed</code>, <code>/health</code>) and standalone OpenCV CLI, verified in CI with mocked unit tests.</li>
+                        </ul>
+                    </details>
                     <div class="project-links">
                         <a href="https://github.com/ep0chzero/realtime-emogenage" target="_blank" rel="noopener" class="project-link">View source <span class="arrow" aria-hidden="true">&rarr;</span></a>
                     </div>
@@ -179,6 +213,14 @@
                 </div>
                 <div class="project-body">
                     <p>Packaged Python CLI (<code>meetbot</code>) for scheduled Google Meet joins using Playwright and a persistent Chrome profile. Enforces muted camera/mic on entry, exports live captions to Markdown, ships with a Dockerfile, and runs lint and unit tests in CI.</p>
+                    <details class="arch-details">
+                        <summary class="mono arch-summary">Architecture notes</summary>
+                        <ul class="arch-list">
+                            <li>Uses Playwright <code>launch_persistent_context</code> (<code>0700</code> profile) so Google 2FA and Workspace SSO complete once with zero stored passwords.</li>
+                            <li>Isolates resilient ARIA/role selectors with keyboard mute fallbacks (<code>Ctrl+D</code> / <code>Ctrl+E</code>) and deduplicates live DOM captions into Markdown.</li>
+                            <li>Supports IANA timezone schedules (<code>zoneinfo</code>, <code>--dry-run</code>, <code>--min-participants</code> exit), packaged with <code>pyproject.toml</code>, <code>Dockerfile</code>, and <code>ruff</code> + <code>pytest</code> CI.</li>
+                        </ul>
+                    </details>
                     <div class="project-links">
                         <a href="https://github.com/ep0chzero/google_meet_automation" target="_blank" rel="noopener" class="project-link">View source <span class="arrow" aria-hidden="true">&rarr;</span></a>
                     </div>
@@ -270,10 +312,10 @@
                 </div>
                 <div class="project-body">
                     <ul class="impact-list">
-                        <li>Deliver global enterprise IT and systems support for Salesforce and acquired-company teams (including Informatica) across Linux (Ubuntu), macOS, and Windows endpoints, diagnosing OS, VPN, networking, and cloud tool issues at 99%+ SLA compliance.</li>
-                        <li>Manage identity, access, and M&amp;A tooling integration across Okta SSO, Active Directory, ServiceNow, GitHub Enterprise, Jamf, and Microsoft Intune, handling provisioning, group permissions, MFA, and cross-org onboarding.</li>
-                        <li>Author and update internal Knowledge Base (KB) articles with verified root-cause fixes and step-by-step runbooks under KCS practices, cutting repeat escalations and incident MTTR across the support team.</li>
-                        <li>Partner with Infrastructure Operations, IT NOC, and Security teams on complex escalations while building Python and LLM scripts to triage tickets, parse logs, and automate repetitive shift workflows.</li>
+                        <li>Maintained 99%+ SLA compliance across global Salesforce and M&amp;A (Informatica) endpoints by diagnosing OS, VPN, networking, and cloud tooling incidents on Linux (Ubuntu), macOS, and Windows.</li>
+                        <li>Streamlined cross-org onboarding and M&amp;A tooling integration by managing provisioning, MFA, and group permissions across Okta SSO, Active Directory, ServiceNow, GitHub Enterprise, Jamf, and Microsoft Intune.</li>
+                        <li>Reduced repeat escalations and incident MTTR across the support queue by authoring KCS-aligned Knowledge Base (KB) runbooks with verified root-cause fixes.</li>
+                        <li>Accelerated shift triage and incident handoffs with Infrastructure Operations, IT NOC, and Security by building Python and LLM scripts to parse logs, classify tickets, and automate recurring workflows.</li>
                     </ul>
                 </div>
             </article>
@@ -296,9 +338,9 @@
                 </div>
                 <div class="project-body">
                     <ul class="impact-list">
-                        <li>Delivered Tier 1/2 technical support for Meta enterprise environments across Windows, macOS, and mobile endpoints, resolving hardware, OS, VPN, network connectivity, and collaboration tool (Google Workspace, Office 365) incidents within strict SLAs.</li>
-                        <li>Administered Active Directory and LDAP access requests, user account provisioning, authentication failures, and endpoint security compliance across high-volume ticket queues.</li>
-                        <li>Diagnosed recurring OS and internal SaaS application issues, coordinated cross-functional escalations with Engineering via Jira, and documented troubleshooting SOPs to keep resolutions consistent across shifts.</li>
+                        <li>Sustained strict SLA targets across Meta enterprise Windows, macOS, and mobile endpoints by resolving Tier 1/2 hardware, OS, VPN, networking, Google Workspace, and M365 incidents.</li>
+                        <li>Protected endpoint security compliance across high-volume ticket queues by administering Active Directory and LDAP provisioning, access requests, and authentication troubleshooting.</li>
+                        <li>Standardized cross-shift resolutions for recurring OS and internal SaaS failures by coordinating Engineering escalations in Jira and documenting repeatable troubleshooting SOPs.</li>
                     </ul>
                 </div>
             </article>
@@ -316,7 +358,7 @@
                 </div>
                 <div class="skill-group" role="listitem">
                     <h3 class="skill-heading mono">DevOps &amp; Automation</h3>
-                    <p class="skill-items">Docker, Kubernetes, Terraform, GitHub Actions CI/CD, Bash, PowerShell, Python Scripting, Playwright</p>
+                    <p class="skill-items">Docker, GitHub Actions CI/CD, Bash, PowerShell, Python Scripting, Playwright, Pytest</p>
                 </div>
                 <div class="skill-group" role="listitem">
                     <h3 class="skill-heading mono">AI &amp; Machine Learning</h3>
@@ -324,15 +366,15 @@
                 </div>
                 <div class="skill-group" role="listitem">
                     <h3 class="skill-heading mono">Backend &amp; APIs</h3>
-                    <p class="skill-items">Python, TypeScript, JavaScript, C, FastAPI, Fastify, Flask, Node.js, React, Next.js, REST &amp; SOAP</p>
+                    <p class="skill-items">Python, TypeScript, JavaScript, C, FastAPI, Fastify, Flask, Node.js, React, Next.js, Vite, REST APIs</p>
                 </div>
                 <div class="skill-group" role="listitem">
-                    <h3 class="skill-heading mono">Databases &amp; Queues</h3>
-                    <p class="skill-items">PostgreSQL, Prisma, SQL, MongoDB, Redis, Kafka</p>
+                    <h3 class="skill-heading mono">Databases &amp; Storage</h3>
+                    <p class="skill-items">PostgreSQL, Prisma, SQL, MongoDB, Redis</p>
                 </div>
                 <div class="skill-group" role="listitem">
                     <h3 class="skill-heading mono">Enterprise IT, Identity &amp; MDM</h3>
-                    <p class="skill-items">Okta SSO, Active Directory, LDAP, ServiceNow, GitHub Enterprise, Jamf, Intune, OAuth 2.0, SAML 2.0, RBAC</p>
+                    <p class="skill-items">Okta SSO, Active Directory, LDAP, M365, Google Workspace, ServiceNow, GitHub Enterprise, Jamf, Intune, OAuth 2.0, SAML 2.0, RBAC</p>
                 </div>
             </div>
         </section>

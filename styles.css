@@ -5,12 +5,12 @@
     --surface:        #F5F4EF;
     --surface-raised: #EEEDEA;
     --ink:            #141413;
-    --ink-2:          #6B6B65;
-    --ink-3:          #9C9C95;
+    --ink-2:          #5C5C56;
+    --ink-3:          #6B6B65;
     --border:         #D4D3CE;
     --border-sub:     #E8E7E3;
-    --accent:         #D1450A;
-    --accent-hover:   #B33A07;
+    --accent:         #BF3C06;
+    --accent-hover:   #A33305;
 
     --ff-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
     --ff-body:    'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -35,7 +35,7 @@
     --surface-raised: #18191C;
     --ink:            #EDEDEC;
     --ink-2:          #A1A19B;
-    --ink-3:          #6B6B65;
+    --ink-3:          #84847E;
     --border:         #2C2D30;
     --border-sub:     #222325;
     --accent:         #E2571A;
@@ -73,8 +73,12 @@ body.nav-open { overflow: hidden; }
     color: #fff;
 }
 
+[data-theme="dark"] ::selection {
+    background: var(--accent);
+    color: #0E0F11;
+}
+
 ul { list-style: none; }
-img { max-width: 100%; display: block; }
 
 code {
     font-family: var(--ff-mono);
@@ -120,7 +124,7 @@ code {
 /* ==========================================================================
    BASE TYPOGRAPHY
    ========================================================================== */
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3 {
     color: var(--ink);
     line-height: 1.15;
     font-family: var(--ff-body);
@@ -145,14 +149,22 @@ a:hover, a:focus-visible {
     text-underline-offset: 4px;
 }
 
+a:focus-visible,
+.theme-toggle:focus-visible,
+.nav-toggle:focus-visible,
+.arch-summary:focus-visible,
+.copy-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
 .mono {
     font-family: var(--ff-mono);
     font-size: 0.8125rem;
     letter-spacing: 0.025em;
     color: var(--ink-3);
 }
-
-strong { font-weight: 600; color: var(--ink); }
 
 
 /* ==========================================================================
@@ -237,8 +249,8 @@ main {
 .theme-toggle {
     appearance: none;
     -webkit-appearance: none;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     background: none;
     border: none;
     cursor: pointer;
@@ -246,7 +258,7 @@ main {
     align-items: center;
     justify-content: center;
     padding: 0;
-    margin-left: var(--space-lg);
+    margin-left: calc(var(--space-lg) - 4px);
     flex-shrink: 0;
     z-index: 200;
 }
@@ -272,11 +284,15 @@ main {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 7px;
     z-index: 200;
-    margin-left: var(--space-md);
+    margin-left: var(--space-sm);
 }
 .nav-toggle span {
     display: block;
@@ -346,7 +362,12 @@ main {
     appearance: none;
     background: none;
     border: none;
-    padding: 0;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     font-size: 0.75rem;
     color: var(--ink-3);
@@ -388,7 +409,7 @@ main {
     letter-spacing: 0.08em;
     color: var(--ink-3);
     line-height: 1;
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-xl);
 }
 
 
@@ -405,7 +426,7 @@ main {
     border-top: 1px solid var(--border);
 }
 
-.project:last-of-type { padding-bottom: 0; }
+.project:last-child { padding-bottom: 0; }
 
 .project-meta {
     display: flex;
@@ -489,6 +510,7 @@ main {
     text-decoration: none;
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
     gap: 6px;
 }
 .project-link:hover {
@@ -512,6 +534,8 @@ main {
     list-style: none;
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
+    padding: 8px 0;
     gap: 6px;
     user-select: none;
     transition: color var(--ease);
@@ -525,11 +549,12 @@ main {
 .arch-details[open] .arch-summary::before {
     content: '-';
 }
-.arch-summary:hover {
+.arch-summary:hover,
+.arch-summary:focus-visible {
     color: var(--accent);
 }
 .arch-list {
-    margin-top: 10px;
+    margin-top: 4px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -581,8 +606,12 @@ main {
 
 /* Open Source & Systems Tooling Block */
 .oss-block {
-    margin-top: var(--space-lg);
-    padding-top: var(--space-lg);
+    margin-top: 0;
+    padding-top: var(--space-2xl);
+    border-top: 1px solid var(--border);
+}
+
+.oss-list {
     border-top: 1px solid var(--border);
 }
 
@@ -593,6 +622,10 @@ main {
     align-items: baseline;
     padding: 16px 0;
     border-top: 1px solid var(--border-sub);
+}
+
+.oss-item:first-child {
+    border-top: none;
 }
 
 .oss-item:last-child {
@@ -750,6 +783,7 @@ main {
     text-decoration: none;
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
     gap: 6px;
     padding: 10px 0;
     border-bottom: 1px solid var(--border);
@@ -790,6 +824,9 @@ main {
     font-size: 0.8125rem;
     color: var(--ink-3);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
 .footer-links a:hover {
     color: var(--accent);
@@ -828,7 +865,18 @@ main {
         opacity: 1;
         visibility: visible;
     }
-    .nav-links a { font-size: 1.125rem; }
+    .nav-links a {
+        font-size: 1.125rem;
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 16px;
+    }
+    .nav-resume {
+        padding: 10px 20px;
+    }
 
     .theme-toggle { margin-left: auto; }
 
@@ -845,6 +893,10 @@ main {
         grid-template-columns: 1fr;
         gap: var(--space-md);
         padding: var(--space-lg) 0;
+    }
+
+    .oss-block {
+        padding-top: var(--space-xl);
     }
 
     .oss-item {
@@ -877,6 +929,23 @@ main {
 @media (max-width: 480px) {
     .hero-title { font-size: clamp(2rem, 8vw, 2.625rem); }
     .project-name { font-size: 1rem; }
+}
+
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .project-link:hover .arrow,
+    .contact-email:hover .arrow {
+        transform: none;
+    }
 }
 
 

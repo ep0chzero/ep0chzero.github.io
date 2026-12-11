@@ -1,13 +1,43 @@
 // Mobile navigation toggle
 (function () {
-    var toggle = document.getElementById('nav-toggle');
-    var links  = document.getElementById('nav-links');
+    var toggle   = document.getElementById('nav-toggle');
+    var links    = document.getElementById('nav-links');
+    var main     = document.getElementById('main-content');
+    var footer   = document.querySelector('.footer');
+    var logo     = document.querySelector('.nav-logo');
+    var skipLink = document.querySelector('.skip-link');
+    var themeBtn = document.getElementById('theme-toggle');
     if (!toggle || !links) return;
+
+    function toggleInert(el, state) {
+        if (!el) return;
+        el.inert = state;
+        if (state) {
+            el.setAttribute('inert', '');
+        } else {
+            el.removeAttribute('inert');
+        }
+    }
+
+    function getTrapTargets() {
+        var targets = Array.prototype.slice.call(links.querySelectorAll('a'));
+        if (themeBtn) targets.push(themeBtn);
+        targets.push(toggle);
+        return targets;
+    }
 
     function setOpen(open) {
         toggle.setAttribute('aria-expanded', String(open));
         links.classList.toggle('open', open);
         document.body.classList.toggle('nav-open', open);
+        toggleInert(main, open);
+        toggleInert(footer, open);
+        toggleInert(logo, open);
+        toggleInert(skipLink, open);
+        if (open) {
+            var first = links.querySelector('a');
+            if (first) first.focus();
+        }
     }
 
     toggle.addEventListener('click', function () {
@@ -22,11 +52,41 @@
     });
 
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        if (toggle.getAttribute('aria-expanded') !== 'true') return;
+        if (e.key === 'Escape') {
             setOpen(false);
             toggle.focus();
+            return;
+        }
+        if (e.key === 'Tab') {
+            var targets = getTrapTargets();
+            if (!targets.length) return;
+            var first = targets[0];
+            var last = targets[targets.length - 1];
+            var idx = targets.indexOf(document.activeElement);
+            if (e.shiftKey) {
+                if (idx === -1 || document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                }
+            } else if (idx === -1 || document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
         }
     });
+
+    var desktopMq = window.matchMedia('(min-width: 769px)');
+    var onBreakpoint = function (e) {
+        if (e.matches && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+        }
+    };
+    if (desktopMq.addEventListener) {
+        desktopMq.addEventListener('change', onBreakpoint);
+    } else if (desktopMq.addListener) {
+        desktopMq.addListener(onBreakpoint);
+    }
 })();
 
 // Dark / light theme toggle
@@ -46,7 +106,7 @@
     btn.addEventListener('click', function () {
         var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
         label(next);
     });
 })();
@@ -90,6 +150,24 @@
     }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
 
     sections.forEach(function (sec) { observer.observe(sec); });
+
+    var hero = document.querySelector('.hero');
+    if (hero) {
+        var heroObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    setActive(null);
+                }
+            });
+        }, { rootMargin: '-10% 0px -65% 0px', threshold: 0 });
+        heroObserver.observe(hero);
+    }
+
+    window.addEventListener('scroll', function () {
+        if (window.scrollY < 40) {
+            setActive(null);
+        }
+    }, { passive: true });
 })();
 
 // Copy email to clipboard with subtle feedback
