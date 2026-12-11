@@ -12,10 +12,15 @@
     <meta property="og:url" content="https://ep0chzero.github.io/">
     <meta property="og:title" content="Puneeth Raj | Cloud Infrastructure, Automation &amp; ML Systems">
     <meta property="og:description" content="Systems &amp; Operations Engineer building cloud infrastructure, backend automation, and applied ML systems. Python, TypeScript, Docker, Linux.">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://ep0chzero.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Puneeth Raj — Cloud Infrastructure, Automation &amp; ML Systems">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@tfwasmyname">
     <meta name="twitter:title" content="Puneeth Raj | Cloud Infrastructure, Automation &amp; ML Systems">
     <meta name="twitter:description" content="Systems &amp; Operations Engineer building cloud infrastructure, backend automation, and applied ML systems. Python, TypeScript, Docker, Linux.">
+    <meta name="twitter:image" content="https://ep0chzero.github.io/og-image.png">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%23141413'/><text x='16' y='74' font-family='Georgia,serif' font-size='66' font-weight='400' fill='%23D1450A'>P</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,6 +119,14 @@
                 </div>
                 <div class="project-body">
                     <p>Multi-tenant full-stack career operations monorepo combining Next.js, Fastify REST APIs, and indexed PostgreSQL schemas via Prisma ORM for low-latency state queries. Enforces tenant isolation and zero-downtime delivery with JWT/OAuth 2.0 authentication, granular RBAC policies, Docker multi-stage builds, and automated GitHub Actions CI/CD workflows.</p>
+                    <details class="arch-details">
+                        <summary class="mono arch-summary">Architecture notes</summary>
+                        <ul class="arch-list">
+                            <li><strong>Monorepo topology:</strong> Shared TypeScript contracts across Next.js web client, Fastify API service, Chrome extension, and Electron desktop shell.</li>
+                            <li><strong>Data &amp; Auth:</strong> Composite-indexed PostgreSQL schemas via Prisma ORM with tenant-scoped JWT/OAuth 2.0 sessions and role-based access middleware.</li>
+                            <li><strong>Delivery:</strong> Multi-stage Docker images with automated lint, type-check, and migration checks in GitHub Actions.</li>
+                        </ul>
+                    </details>
                     <div class="project-links">
                         <span class="mono project-note">Private repository</span>
                         <a href="#contact" class="project-link">Request walk-through <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -216,6 +229,11 @@
                         <a href="https://github.com/ep0chzero/dotfiles" target="_blank" rel="noopener" class="oss-name mono">dotfiles &amp; suckless</a>
                         <p class="oss-desc">Reproducible Arch Linux environment alongside custom-patched C builds of <a href="https://github.com/ep0chzero/dwm" target="_blank" rel="noopener">dwm</a>, <a href="https://github.com/ep0chzero/st" target="_blank" rel="noopener">st</a>, <a href="https://github.com/ep0chzero/dmenu" target="_blank" rel="noopener">dmenu</a>, and <a href="https://github.com/ep0chzero/dwmblocks" target="_blank" rel="noopener">dwmblocks</a>.</p>
                         <a href="https://github.com/ep0chzero/dotfiles" target="_blank" rel="noopener" class="oss-link mono">Repos &rarr;</a>
+                    </li>
+                    <li class="oss-item">
+                        <a href="https://github.com/Apollo-Reborn/Apollo-Reborn" target="_blank" rel="noopener" class="oss-name mono">Apollo-Reborn (PR)</a>
+                        <p class="oss-desc">Merged open-source contribution adding rootless package build support to the upstream Theos CI build workflow.</p>
+                        <a href="https://github.com/Apollo-Reborn/Apollo-Reborn/pulls?q=author%3Aep0chzero" target="_blank" rel="noopener" class="oss-link mono">PR &rarr;</a>
                     </li>
                     <li class="oss-item">
                         <a href="https://github.com/ep0chzero/snek" target="_blank" rel="noopener" class="oss-name mono">snek</a>
@@ -360,7 +378,6 @@
                 <a href="https://github.com/ep0chzero" target="_blank" rel="noopener">GitHub</a>
                 <a href="https://www.linkedin.com/in/puneethx/" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="https://x.com/tfwasmyname/" target="_blank" rel="noopener">X</a>
-                <a href="https://www.reddit.com/user/darkxdddd/" target="_blank" rel="noopener">Reddit</a>
             </div>
             <span class="mono footer-year">Puneeth Raj / 2026</span>
         </div>

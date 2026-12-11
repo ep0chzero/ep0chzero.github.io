@@ -501,6 +501,50 @@ main {
     text-decoration: none;
 }
 
+/* Expandable Architecture Summary */
+.arch-details {
+    margin: 0 0 var(--space-md);
+    border-left: 2px solid var(--border);
+    padding-left: var(--space-md);
+}
+.arch-details[open] {
+    border-left-color: var(--accent);
+}
+.arch-summary {
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--ink-2);
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+    transition: color var(--ease);
+}
+.arch-summary::-webkit-details-marker { display: none; }
+.arch-summary::before {
+    content: '+';
+    color: var(--accent);
+    font-weight: 600;
+}
+.arch-details[open] .arch-summary::before {
+    content: '-';
+}
+.arch-summary:hover {
+    color: var(--accent);
+}
+.arch-list {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.arch-list li {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
 .project-note {
     font-size: 0.75rem;
     color: var(--ink-3);
