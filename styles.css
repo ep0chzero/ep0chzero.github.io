@@ -387,6 +387,7 @@ main {
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--ink-3);
+    line-height: 1;
     margin-bottom: var(--space-md);
 }
 
@@ -585,16 +586,11 @@ main {
     border-top: 1px solid var(--border);
 }
 
-.oss-list {
-    display: flex;
-    flex-direction: column;
-}
-
 .oss-item {
     display: grid;
     grid-template-columns: 200px 1fr auto;
     gap: var(--space-md) var(--space-lg);
-    align-items: baseline;
+    align-items: center;
     padding: 14px 0;
     border-top: 1px solid var(--border-sub);
 }
