@@ -583,7 +583,12 @@ main {
 .oss-block {
     margin-top: var(--space-xl);
     padding-top: var(--space-xl);
-    border-top: 1px solid var(--border);
+}
+
+.oss-block .sub-label {
+    padding-bottom: var(--space-lg);
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--border);
 }
 
 .oss-item {
@@ -592,7 +597,7 @@ main {
     gap: var(--space-md) var(--space-lg);
     align-items: center;
     padding: 14px 0;
-    border-top: 1px solid var(--border-sub);
+    border-bottom: 1px solid var(--border-sub);
 }
 
 .oss-name {
