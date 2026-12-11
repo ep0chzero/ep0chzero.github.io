@@ -581,23 +581,22 @@ main {
 
 /* Open Source & Systems Tooling Block */
 .oss-block {
-    margin-top: var(--space-xl);
-    padding-top: var(--space-xl);
-}
-
-.oss-block .sub-label {
-    padding-bottom: var(--space-lg);
-    margin-bottom: 0;
-    border-bottom: 1px solid var(--border);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border);
 }
 
 .oss-item {
     display: grid;
     grid-template-columns: 200px 1fr auto;
     gap: var(--space-md) var(--space-lg);
-    align-items: center;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border-sub);
+    align-items: baseline;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-sub);
+}
+
+.oss-item:last-child {
+    padding-bottom: 0;
 }
 
 .oss-name {
