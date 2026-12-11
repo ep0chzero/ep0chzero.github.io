@@ -310,20 +310,6 @@ main {
     margin-bottom: var(--space-lg);
 }
 
-.hero-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--ink-2);
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-}
 
 .hero-title {
     font-family: var(--ff-display);
@@ -677,15 +663,6 @@ main {
     align-items: start;
 }
 
-.philosophy-quote {
-    font-family: var(--ff-display);
-    font-size: 1.45rem;
-    line-height: 1.35;
-    color: var(--ink);
-    border-left: 2px solid var(--accent);
-    padding-left: var(--space-md);
-    margin-bottom: var(--space-lg);
-}
 
 .about-text p {
     font-size: 0.9375rem;
@@ -888,7 +865,6 @@ main {
 @media (max-width: 480px) {
     .hero-title { font-size: clamp(2rem, 8vw, 2.625rem); }
     .project-name { font-size: 1rem; }
-    .philosophy-quote { font-size: 1.25rem; }
 }
 
 
