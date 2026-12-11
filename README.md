@@ -1,6 +1,6 @@
 # ep0chzero.github.io
 
-Personal portfolio website for Puneeth Raj: backend, systems, and applied ML.
+Personal portfolio website for Puneeth Raj: cloud infrastructure, automation, and ML systems.
 
 - **Live Site:** [ep0chzero.github.io](https://ep0chzero.github.io/)
 - **Resume (CI-compiled LaTeX PDF):** [Puneeth_Raj_Resume.pdf](https://ep0chzero.github.io/resumelatex/Puneeth_Raj_Resume.pdf) (mirrored at `/resume.pdf`)
